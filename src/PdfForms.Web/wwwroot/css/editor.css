@@ -1,0 +1,76 @@
+/* The single bundled font, used for every form control AND embedded in the flattened PDF,
+   so on-screen text and printed text are identical regardless of the form's own fonts. */
+@font-face {
+    font-family: 'PdfFormMono';
+    src: url('/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+.pfe-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    padding: .5rem .75rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.pfe-pages {
+    background: #525659;
+    padding: 1rem;
+    overflow: auto;
+}
+
+/* Each page: a positioned box sized exactly to the PDF.js viewport. The canvas fills it and
+   form controls are absolutely-positioned siblings derived from the SAME viewport, so they
+   line up with the printed field boxes by construction. */
+.pfe-page {
+    position: relative;
+    margin: 0 auto 1rem;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .4);
+    background: #fff;
+}
+
+.pfe-page canvas {
+    display: block;
+}
+
+.pfe-field {
+    position: absolute;
+    box-sizing: border-box;
+    margin: 0;
+    border: 1px solid rgba(0, 90, 200, .5);
+    background: rgba(180, 215, 255, .25);
+    font-family: 'PdfFormMono', monospace;
+    color: #000;
+    line-height: normal;
+    outline: none;
+    resize: none;
+    overflow: hidden;       /* never show a scrollbar — overflow is blocked, not scrolled */
+    white-space: pre;       /* single-line: no wrap, so width overflow is detectable */
+}
+
+textarea.pfe-field {
+    white-space: pre-wrap;  /* multiline: wrap, so height overflow is detectable */
+}
+
+.pfe-field:focus {
+    border-color: rgba(0, 90, 200, .9);
+    background: rgba(180, 215, 255, .45);
+}
+
+.pfe-field[readonly] {
+    background: rgba(0, 0, 0, .05);
+    color: #555;
+}
+
+input[type=checkbox].pfe-field,
+input[type=radio].pfe-field {
+    background: #fff;
+    padding: 0;
+}

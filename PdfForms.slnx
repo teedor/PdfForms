@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PdfForms.Core/PdfForms.Core.csproj" />
+    <Project Path="src/PdfForms.Web/PdfForms.Web.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,33 @@
+@model PdfForms.Web.Models.EditorViewModel
+@{
+    ViewData["Title"] = Model.DisplayName;
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="~/css/editor.css" asp-append-version="true" />
+
+<div class="pfe-toolbar">
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Index", "Home")">&larr; Back</a>
+    <strong class="me-2">@Model.DisplayName</strong>
+    <input id="pfe-title" class="form-control form-control-sm" style="max-width:240px" placeholder="Draft title (optional)" />
+    <button id="pfe-save" class="btn btn-sm btn-primary">Save</button>
+    <button id="pfe-export" class="btn btn-sm btn-success">Download filled PDF</button>
+    <label class="ms-2 mb-0 small text-muted">Zoom</label>
+    <select id="pfe-zoom" class="form-select form-select-sm" style="max-width:90px">
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5" selected>150%</option>
+        <option value="2">200%</option>
+    </select>
+    <span id="pfe-status" class="text-muted ms-2"></span>
+</div>
+
+<div id="pdf-editor"
+     data-pdf-url="@Model.PdfBytesUrl"
+     data-pdf-id="@Model.PdfId"
+     data-pdf-filename="@Model.FileName"
+     data-session-id="@(Model.SessionId ?? "")"></div>
+
+@section Scripts {
+    <script type="module" src="~/js/harness/editor-page.js" asp-append-version="true"></script>
+}
